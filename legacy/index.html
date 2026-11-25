@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ARGUS · 자율형 AI 보안관제 플랫폼 (Autonomous SOC)</title>
+<meta name="description" content="ARGUS는 10개의 AI 전문 에이전트가 24시간 협업하여 보안 위협을 탐지·조사·대응하는 자율형 보안관제(ASOC) 플랫폼입니다. 148개 API, 21개 관제 화면, MITRE ATT&CK 매핑, XAI 설명 가능 AI, SOAR 자동 대응을 제공합니다." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <button class="menu-toggle neu-raised" id="menuToggle" aria-label="Menu">☰</button>
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo neu-pressed">
+        <span class="led led-cy"></span>
+        <span class="led led-rd"></span>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">WDLAB-ASOC</div>
+        <div class="brand-subtitle">Argus v2.1 · 2026.06</div>
+      </div>
+    </div>
+
+    <nav class="nav-sections">
+      <div class="nav-group">
+        <div class="nav-label">시작</div>
+        <a class="nav-item active" href="#hero" data-target="hero"><i class="dot"></i><span>홈 · 개요</span></a>
+        <a class="nav-item" href="#why" data-target="why"><i class="dot"></i><span>왜 ARGUS 인가</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">관제 · Operations</div>
+        <a class="nav-item" href="#workflow" data-target="workflow"><i class="dot dot-cy"></i><span>탐지 → 대응 워크플로우</span></a>
+        <a class="nav-item" href="#escalation" data-target="escalation"><i class="dot dot-cy"></i><span>에스컬레이션 4단계</span></a>
+        <a class="nav-item" href="#soar" data-target="soar"><i class="dot dot-cy"></i><span>SOAR 자동 대응 · HITL</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">AI · Intelligence</div>
+        <a class="nav-item" href="#agents" data-target="agents"><i class="dot dot-rd"></i><span>10개 AI 에이전트</span></a>
+        <a class="nav-item" href="#xai" data-target="xai"><i class="dot dot-rd"></i><span>XAI · MITRE ATT&CK</span></a>
+        <a class="nav-item" href="#memory" data-target="memory"><i class="dot dot-rd"></i><span>3계층 메모리 시스템</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">플랫폼 · Platform</div>
+        <a class="nav-item" href="#dashboard" data-target="dashboard"><i class="dot dot-gr"></i><span>관제 화면 21종</span></a>
+        <a class="nav-item" href="#compliance" data-target="compliance"><i class="dot dot-gr"></i><span>컴플라이언스 · SLA</span></a>
+        <a class="nav-item" href="#integrations" data-target="integrations"><i class="dot dot-gr"></i><span>연동 생태계</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">시스템 · Tech</div>
+        <a class="nav-item" href="#architecture" data-target="architecture"><i class="dot dot-am"></i><span>7계층 아키텍처</span></a>
+        <a class="nav-item" href="#stack" data-target="stack"><i class="dot dot-am"></i><span>기술 스택 · 인프라</span></a>
+        <a class="nav-item" href="#status" data-target="status"><i class="dot dot-am"></i><span>구현 현황</span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">미래 · Future</div>
+        <a class="nav-item" href="#limits" data-target="limits"><i class="dot"></i><span>정직한 한계</span></a>
+        <a class="nav-item" href="#vision" data-target="vision"><i class="dot"></i><span>목표 · 비전</span></a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer neu-pressed">
+      <div class="status-led"><span class="pulse"></span> 24/7 Autonomous · 10 Agents · On-Prem</div>
+    </div>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main class="content">
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="section section-hero">
+      <div class="hero-meta">
+        <span class="chip neu-pressed">v2.1.0 · 2026.06</span>
+        <span class="chip neu-pressed">10 AI Agents · 148 API Endpoints · 21 Screens</span>
+        <span class="chip neu-pressed">7-Layer Multi-Agent Harness</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="text-grad-cy">ARGUS</span> <span class="text-grad-rd">ASOC</span>
+      </h1>
+      <p class="hero-tagline">
+        100개의 눈을 가진 감시자, 아르고스. <b>10개의 AI 전문 에이전트</b>가 24시간 잠들지 않고<br/>
+        보안 위협을 <b>탐지하고, 조사하고, 대응하는</b> 자율형 보안관제(Autonomous SOC) 플랫폼.
+      </p>
+      <p class="hero-quote">
+        "새벽 3시의 침해 알림에 4시간 뒤 출근한 사람이 대응하는 시대를 끝냅니다.<br/>
+        AI가 30분 안에 봉쇄하고, 사람은 판단에 집중합니다."
+      </p>
+
+      <div class="hero-cta">
+        <button class="btn-neu btn-primary" onclick="document.getElementById('workflow').scrollIntoView({behavior:'smooth'})">
+          <span>탐지 → 대응 워크플로우</span>
+        </button>
+        <button class="btn-neu" onclick="document.getElementById('agents').scrollIntoView({behavior:'smooth'})">
+          <span>10개 AI 에이전트</span>
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card neu-raised">
+          <div class="stat-number text-cy">10</div>
+          <div class="stat-label">AI 전문 에이전트</div>
+        </div>
+        <div class="stat-card neu-raised">
+          <div class="stat-number text-rd">148</div>
+          <div class="stat-label">API 엔드포인트</div>
+        </div>
+        <div class="stat-card neu-raised">
+          <div class="stat-number text-cy">21</div>
+          <div class="stat-label">관제 화면 (React SPA)</div>
+        </div>
+        <div class="stat-card neu-raised">
+          <div class="stat-number text-rd">7</div>
+          <div class="stat-label">아키텍처 계층</div>
+        </div>
+        <div class="stat-card neu-raised">
+          <div class="stat-number text-cy">6</div>
+          <div class="stat-label">컴플라이언스 프레임워크</div>
+        </div>
+        <div class="stat-card neu-raised">
+          <div class="stat-number text-gr">&lt;1s</div>
+          <div class="stat-label">고위험 알림 전파</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY ===== -->
+    <section id="why" class="section">
+      <div class="section-head">
+        <span class="section-tag">Why ARGUS</span>
+        <h2>왜 <span class="text-cy">자율형 보안관제</span> 인가?</h2>
+        <p class="section-lead">
+          전통적인 보안관제센터(SOC)는 사람이 모니터를 보고, 사람이 분석하고, 사람이 대응합니다.
+          그런데 공격은 24시간 일어나고, 알림은 하루 수천 건씩 쏟아지며, 숙련된 관제 인력은 늘 부족합니다.
+          ARGUS는 이 구조적 한계를 <b>AI 에이전트의 자율 협업</b>으로 풉니다.
+        </p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="pain neu-raised">
+          <span class="pain-num">PROBLEM 01</span>
+          <h4>야간 · 주말의 대응 공백</h4>
+          <p>침해사고의 상당수는 사람이 가장 적은 새벽에 발생합니다. 3교대를 돌려도 야간의 평균 대응 시간(MTTR)은 4~8시간까지 늘어집니다. 공격자에게 이 시간은 충분한 활동 시간입니다.</p>
+        </div>
+        <div class="pain neu-raised">
+          <span class="pain-num">PROBLEM 02</span>
+          <h4>알림 피로 (Alert Fatigue)</h4>
+          <p>SIEM이 쏟아내는 알림의 대부분은 오탐입니다. 사람이 수천 건을 일일이 가려내다 보면 정작 진짜 위협을 놓치게 됩니다. 수동 분석 자동화율은 평균 12% 수준에 머뭅니다.</p>
+        </div>
+        <div class="pain neu-raised">
+          <span class="pain-num">PROBLEM 03</span>
+          <h4>만성적인 인력 부족</h4>
+          <p>숙련된 보안관제 인력은 채용도 어렵고 유지도 어렵습니다. 24시간 3교대를 유지하려면 한 자리에 최소 5명 이상이 필요하고, 반복 업무로 인한 번아웃과 이직이 끊이지 않습니다.</p>
+        </div>
+        <div class="pain neu-raised">
+          <span class="pain-num">PROBLEM 04</span>
+          <h4>"왜?"에 답하지 못하는 블랙박스</h4>
+          <p>기존 AI 보안 솔루션은 "위험합니다"라고만 말할 뿐 근거를 설명하지 못합니다. 근거 없는 판단은 관제사가 신뢰할 수 없고, 감사에도 쓸 수 없습니다.</p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-head"><span>지표</span><span>전통적 SOC</span><span>ARGUS 설계 목표</span></div>
+        <div class="compare-row neu-raised"><span class="lbl">평균 대응 시간 (MTTR)</span><span class="lo">4~8시간 (야간)</span><span class="hi">30분 이내</span></div>
+        <div class="compare-row neu-raised"><span class="lbl">위협 탐지율</span><span class="lo">75%</span><span class="hi">95% 이상 (앙상블 AI)</span></div>
+        <div class="compare-row neu-raised"><span class="lbl">분석 자동화율</span><span class="lo">12%</span><span class="hi">80% 이상</span></div>
+        <div class="compare-row neu-raised"><span class="lbl">관제 인력 구조</span><span class="lo">3교대 상주</span><span class="hi">On-call 전환 (60~70% 감축)</span></div>
+        <div class="compare-row neu-raised"><span class="lbl">판단 근거</span><span class="lo">블랙박스</span><span class="hi">XAI — 모든 판단에 설명 첨부</span></div>
+      </div>
+    </section>
+
+    <!-- ===== WORKFLOW ===== -->
+    <section id="workflow" class="section">
+      <div class="section-head">
+        <span class="section-tag">Detection → Response</span>
+        <h2>탐지에서 대응까지, <span class="text-cy">자동화된 관제 파이프라인</span></h2>
+        <p class="section-lead">
+          방화벽·IDS·엔드포인트의 로그가 들어오는 순간부터 보고서가 나가는 순간까지 —
+          전 과정이 하나의 파이프라인으로 연결되어 있습니다. 사람의 손을 거치는 곳은
+          "중대한 결정"뿐입니다.
+        </p>
+      </div>
+
+      <div class="phases">
+        <div class="phase neu-raised">
+          <div class="phase-num"><span class="n">1</span><span class="t">수집</span></div>
+          <div>
+            <h4>로그 수집 · 정규화</h4>
+            <p>Wazuh·Suricata·Zeek 등 보안장비의 Syslog를 다중 IP로 동시 수신하고, 서로 다른 형식(RFC 3164/5424·CEF·LEEF)을 통일된 스키마로 자동 변환합니다. 원본 로그는 SHA-256 해시로 무결성이 보존됩니다.</p>
+            <div class="phase-tags"><span class="phase-tag">Syslog UDP/TCP 514</span><span class="phase-tag">다중 IP 바인드</span><span class="phase-tag">SHA-256 무결성</span></div>
+          </div>
+        </div>
+        <div class="phase neu-raised">
+          <div class="phase-num"><span class="n">2</span><span class="t">탐지</span></div>
+          <div>
+            <h4>AI 앙상블 탐지 · 위험 점수화</h4>
+            <p>ThreatDetector 에이전트가 여러 머신러닝 모델을 병렬로 돌려 투표 방식으로 위험 점수(0~100)를 산출합니다. 단일 모델의 착각이 전체 판단을 흔들지 않도록 설계되었으며, 모든 이벤트에 MITRE ATT&amp;CK 전술·기법이 자동 태깅됩니다.</p>
+            <div class="phase-tags"><span class="phase-tag">앙상블 투표</span><span class="phase-tag">위험 점수 0~100</span><span class="phase-tag">ATT&amp;CK 자동 태깅</span></div>
+          </div>
+        </div>
+        <div class="phase neu-raised">
+          <div class="phase-num"><span class="n">3</span><span class="t">분석</span></div>
+          <div>
+            <h4>상관분석 · 위협정보 보강 · 행위 분석</h4>
+            <p>같은 출발지의 흩어진 이벤트들을 시간 윈도우로 묶어 하나의 공격으로 식별하고(상관분석), TIEnricher가 VirusTotal·AbuseIPDB 등에서 침해지표(IOC)의 평판을 조회하며, UEBAWatcher가 사용자·호스트의 평소와 다른 행동을 점수화합니다.</p>
+            <div class="phase-tags"><span class="phase-tag">상관분석 엔진</span><span class="phase-tag">TI 피드 5종</span><span class="phase-tag">UEBA 이상 탐지</span></div>
+          </div>
+        </div>
+        <div class="phase neu-raised">
+          <div class="phase-num phase-rd"><span class="n">4</span><span class="t">대응</span></div>
+          <div>
+            <h4>SOAR 플레이북 자동 대응</h4>
+            <p>위험도가 임계치를 넘으면 사전 정의된 플레이북이 실행됩니다 — IP 차단, 호스트 격리, 프로세스 종료, 이메일 격리 등 10종 액션. 동시에 ForensicAnalyst가 메모리·디스크·네트워크 증거를 수집해 법적 증거 체인을 보존합니다.</p>
+            <div class="phase-tags"><span class="phase-tag">10종 대응 액션</span><span class="phase-tag">자동 포렌식</span><span class="phase-tag">증거 체인</span></div>
+          </div>
+        </div>
+        <div class="phase neu-raised">
+          <div class="phase-num phase-gr"><span class="n">5</span><span class="t">보고</span></div>
+          <div>
+            <h4>인시던트 관리 · 자동 보고</h4>
+            <p>인시던트는 신규 → 조사 → 봉쇄 → 완화 → 종료의 5단계로 추적되고, Communicator가 고객 알림 메일·Telegram 알림·Jira 티켓·KISA 양식 침해사고 보고서를 자동 생성합니다. 모든 과정은 대시보드에 5초 이내로 반영됩니다.</p>
+            <div class="phase-tags"><span class="phase-tag">5단계 라이프사이클</span><span class="phase-tag">KISA 양식 보고서</span><span class="phase-tag">WebSocket 실시간</span></div>
+          </div>
+        </div>
+        <div class="phase neu-raised">
+          <div class="phase-num phase-gr"><span class="n">6</span><span class="t">학습</span></div>
+          <div>
+            <h4>피드백 학습 — 쓸수록 정확해진다</h4>
+            <p>관제사가 알림에 정탐(TP)/오탐(FP) 라벨을 달면 Precision·Recall·F1이 자동 계산되고, LearningCoach가 라벨을 축적해 모델 재학습을 스케줄링합니다. 운영할수록 우리 환경에 맞게 탐지 정확도가 올라갑니다.</p>
+            <div class="phase-tags"><span class="phase-tag">TP/FP 라벨링</span><span class="phase-tag">드리프트 탐지</span><span class="phase-tag">모델 재학습</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ESCALATION ===== -->
+    <section id="escalation" class="section">
+      <div class="section-head">
+        <span class="section-tag">Escalation</span>
+        <h2>위험도에 비례하는 <span class="text-cy">4단계 에스컬레이션</span></h2>
+        <p class="section-lead">
+          모든 알림을 사람에게 보내면 알림 피로가, 모든 알림을 AI에 맡기면 통제 불안이 생깁니다.
+          ARGUS는 위험 점수에 따라 <b>누가 개입할지</b>를 명확한 규칙으로 나눕니다.
+        </p>
+      </div>
+
+      <div class="esc-grid">
+        <div class="esc neu-raised">
+          <div class="esc-level text-gr">E0</div>
+          <div class="esc-range">RISK &lt; 50</div>
+          <h4>에이전트 자율 처리</h4>
+          <p>저위험 이벤트는 AI가 분석·기록까지 자율 처리합니다. 사람은 일일 요약으로만 확인합니다.</p>
+        </div>
+        <div class="esc neu-raised">
+          <div class="esc-level text-cy">E1</div>
+          <div class="esc-range">RISK 50 – 74</div>
+          <h4>SOC 팀 통보 · 30분</h4>
+          <p>관제팀에 Telegram으로 통보됩니다. 30분 내 미확인 시 자동으로 상위 단계로 올라갑니다.</p>
+        </div>
+        <div class="esc neu-raised">
+          <div class="esc-level text-am">E2</div>
+          <div class="esc-range">RISK 75 – 89</div>
+          <h4>당직 호출 · 승인 요청 · 5분</h4>
+          <p>당직 분석가가 호출되고, 격리·차단 같은 중대 조치는 승인 요청이 함께 전달됩니다.</p>
+        </div>
+        <div class="esc neu-raised">
+          <div class="esc-level text-rd">E3</div>
+          <div class="esc-range">RISK ≥ 90</div>
+          <h4>즉시 비상 대응</h4>
+          <p>보안책임자(CISO)까지 즉시 통보됩니다. 우선순위 큐(P0)로 모든 처리가 최우선 실행됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOAR ===== -->
+    <section id="soar" class="section">
+      <div class="section-head">
+        <span class="section-tag">SOAR · Human-in-the-Loop</span>
+        <h2>자동화하되, <span class="text-rd">통제권은 사람에게</span></h2>
+        <p class="section-lead">
+          "자동 대응"과 "통제 불능"은 한 끗 차이입니다. ARGUS는 반복 대응은 플레이북으로 자동화하고,
+          중대한 조치는 반드시 사람의 승인을 거치도록 설계되었습니다.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-rd">⚡</span></div>
+          <h3>SOAR 플레이북 10종 액션</h3>
+          <p>IP 차단, 호스트 격리, 프로세스 종료, 이메일 격리 등 10종 액션을 조합해 대응 시나리오를 만듭니다. 위험도 임계치 기반 자동 실행과, 실제 수행 전 안전하게 검증하는 <b>Dry-run 모드</b>를 지원합니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-cy">✋</span></div>
+          <h3>HITL 승인 워크플로우</h3>
+          <p>고위험 조치는 승인 요청이 생성되어 관제사의 Telegram으로 전달됩니다. 승인·거절 모두 결정 근거와 함께 기록되고, 응답이 없으면 자동으로 상위자에게 에스컬레이션됩니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-gr">≡</span></div>
+          <h3>전 과정 감사 추적</h3>
+          <p>누가(또는 어떤 에이전트가), 언제, 무엇을, 왜 했는지가 모두 기록됩니다. 침해사고 원인 규명과 ISMS·ISO 심사 대응에 그대로 증거 자료로 사용할 수 있습니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-am">⇄</span></div>
+          <h3>교대 인수인계</h3>
+          <p>근무 교대 시 미처리 이벤트와 진행 중 인시던트가 자동 집계되어 인수자에게 전달됩니다. 확인 서명까지 기록되어 "전달 누락"이 구조적으로 사라집니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-cy">🕸</span></div>
+          <h3>24/7 자율 위협 헌팅</h3>
+          <p>ThreatHunter 에이전트가 매 사이클 자동으로 헌팅 가설을 세우고 검증합니다. 네트워크 이상 · 횡적 이동 · 데이터 유출 · 지속성 · 권한 상승 · 방어 우회 6개 카테고리를 상시 탐색합니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-rd">🔬</span></div>
+          <h3>자동 디지털 포렌식</h3>
+          <p>ForensicAnalyst가 메모리 덤프·디스크 이미지·네트워크 캡처·악성코드·레지스트리 6개 유형의 분석을 수행하고, SHA-256 해시 기반 증거 체인으로 법적 증거 능력을 보존합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AGENTS ===== -->
+    <section id="agents" class="section">
+      <div class="section-head">
+        <span class="section-tag">AI Agents</span>
+        <h2>지휘자 1 + 전문가 9, <span class="text-rd">10개 AI 에이전트</span></h2>
+        <p class="section-lead">
+          ARGUS의 심장은 멀티 에이전트 하니스입니다. 감독 에이전트 WDLAB-Master가 전체를 지휘하고,
+          9개의 전문 에이전트가 NATS 메시지 버스로 비동기 협업합니다. 각 에이전트는 30초마다
+          심장박동(heartbeat)을 보고하며, 이상 시 자동 재시작됩니다.
+        </p>
+      </div>
+
+      <div class="agent-group-title"><span class="text-am">감독 에이전트</span><span class="agent-count">Supervisor</span></div>
+      <div class="agents">
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">🎼</span><div><div class="agent-name">WDLAB-Master</div><div class="agent-role text-am">Orchestrator</div></div><span class="agent-tier">★★★</span></div>
+          <p>전체 에이전트를 지휘하고 임무를 분배하며, 에이전트 간 충돌을 조정합니다. 태스크 큐와 에이전트 생명주기를 제어하는 관제실의 "지휘자"입니다.</p>
+        </div>
+      </div>
+
+      <div class="agent-group-title"><span class="text-cy">탐지 · 분석 에이전트</span><span class="agent-count">5종</span></div>
+      <div class="agents">
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">🛰</span><div><div class="agent-name">ThreatDetector</div><div class="agent-role text-cy">Detection</div></div><span class="agent-tier">★★</span></div>
+          <p>실시간 이벤트를 AI 앙상블로 분석해 위험 점수를 매깁니다. 저위험은 자율 처리, 고위험은 케이스로 승격합니다.</p>
+        </div>
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">🏹</span><div><div class="agent-name">ThreatHunter</div><div class="agent-role text-cy">Hunting</div></div><span class="agent-tier">★★</span></div>
+          <p>24/7 자율 위협 헌팅. 가설을 세우고 Sigma 규칙 기반 쿼리로 검증합니다.</p>
+        </div>
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">🔬</span><div><div class="agent-name">ForensicAnalyst</div><div class="agent-role text-cy">Forensics</div></div><span class="agent-tier">★★</span></div>
+          <p>메모리·디스크·네트워크 포렌식을 자동 수행하고 공격 타임라인을 재구성합니다.</p>
+        </div>
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">🌐</span><div><div class="agent-name">TIEnricher</div><div class="agent-role text-cy">Threat Intel</div></div><span class="agent-tier">★</span></div>
+          <p>VirusTotal·AbuseIPDB·OTX·MISP에서 위협정보를 수집해 침해지표(IOC)를 보강합니다.</p>
+        </div>
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">👁</span><div><div class="agent-name">UEBAWatcher</div><div class="agent-role text-cy">Behavior</div></div><span class="agent-tier">★</span></div>
+          <p>사용자·호스트의 평소와 다른 행동을 탐지해 내부 위협과 탈취된 계정을 찾아냅니다.</p>
+        </div>
+      </div>
+
+      <div class="agent-group-title"><span class="text-rd">대응 · 운영 에이전트</span><span class="agent-count">4종</span></div>
+      <div class="agents">
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">🛡</span><div><div class="agent-name">IncidentResponder</div><div class="agent-role text-rd">Response</div></div><span class="agent-tier">★★</span></div>
+          <p>격리·차단·복구 조치를 실행합니다. 1차 수준 격리는 자율 실행, 중대 조치는 승인 후 실행합니다.</p>
+        </div>
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">⚖</span><div><div class="agent-name">ComplianceGuard</div><div class="agent-role text-rd">Compliance</div></div><span class="agent-tier">★</span></div>
+          <p>ISMS-P·ISO 27001·GDPR 등 6개 프레임워크에 대한 자율 감사를 수행하고 보고서를 생성합니다.</p>
+        </div>
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">🎓</span><div><div class="agent-name">LearningCoach</div><div class="agent-role text-rd">Learning</div></div><span class="agent-tier">★</span></div>
+          <p>정탐/오탐 라벨을 축적해 모델 재학습을 관리하고, 탐지 모델의 성능 저하(드리프트)를 감시합니다.</p>
+        </div>
+        <div class="agent">
+          <div class="agent-head"><span class="agent-emoji">📨</span><div><div class="agent-name">Communicator</div><div class="agent-role text-rd">Notification</div></div><span class="agent-tier">★</span></div>
+          <p>Telegram 알림, 고객 메일, Jira 티켓, KISA 보고서를 자동 생성·발송합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== XAI ===== -->
+    <section id="xai" class="section">
+      <div class="section-head">
+        <span class="section-tag">Explainable AI</span>
+        <h2>"왜?"에 답하는 AI — <span class="text-rd">XAI · MITRE ATT&amp;CK</span></h2>
+        <p class="section-lead">
+          관제사가 AI를 신뢰하려면 AI가 자기 판단의 근거를 보여줘야 합니다.
+          ARGUS의 모든 위협 판단에는 설명이 따라붙습니다.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-rd">💡</span></div>
+          <h3>SHAP 기반 설명 가능 AI</h3>
+          <p>"이 알림의 위험 점수가 85점인 이유"를 어떤 특성(비정상 포트, 야간 접속, 평판 나쁜 IP 등)이 몇 점씩 기여했는지로 분해해 보여줍니다. 인시던트 상세 화면에서 자연어 설명으로 바로 확인할 수 있습니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-cy">⊞</span></div>
+          <h3>MITRE ATT&amp;CK 완전 매핑</h3>
+          <p>모든 이벤트·알림이 ATT&amp;CK 전술·기법으로 태깅되어 공격 흐름을 전 세계 보안팀이 쓰는 표준 언어로 추적합니다. Kill Chain 단계 추정과 후속 공격 예측, 그리고 <b>탐지 공백 분석</b>(우리가 못 보는 기법 목록)까지 제공합니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-am">📈</span></div>
+          <h3>탐지 성능의 정량 관리</h3>
+          <p>정탐/오탐 라벨 기반으로 Precision·Recall·F1 점수가 매일 자동 계산됩니다. "탐지가 좋아졌다"를 느낌이 아니라 숫자로 관리합니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-gr">🧠</span></div>
+          <h3>Hybrid LLM — 프라이버시와 성능</h3>
+          <p>내부 데이터 분석은 로컬 vLLM(Qwen2.5-32B)이, 공개 정보 분석은 클라우드 Claude가 담당하도록 자동 라우팅됩니다. 민감 데이터는 서버 밖으로 나가지 않으면서 최고 성능 LLM을 활용합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MEMORY ===== -->
+    <section id="memory" class="section">
+      <div class="section-head">
+        <span class="section-tag">Memory System</span>
+        <h2>경험을 기억하는 SOC — <span class="text-rd">3계층 메모리</span></h2>
+        <p class="section-lead">
+          사람 관제사의 가치는 경험에서 나옵니다. ARGUS는 에이전트의 경험을
+          사람의 기억 구조를 본뜬 3개 계층에 저장해, 과거의 사건이 오늘의 대응을 돕게 합니다.
+        </p>
+      </div>
+
+      <div class="arch">
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">TIER 1</span><span>Working Memory — 작업 기억 (Redis)</span></div>
+          <p>지금 이 순간의 활성 침해지표(IOC) 캐시, 에이전트 상태, 진행 중 컨텍스트. 밀리초 단위로 읽고 씁니다.</p>
+        </div>
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">TIER 2</span><span>Episodic Memory — 일화 기억 (Qdrant 벡터 DB)</span></div>
+          <p>"이런 사건, 전에 본 적 있나?" — 과거 인시던트 경험을 벡터 유사도로 검색해 비슷한 사건의 대응 이력을 즉시 불러옵니다.</p>
+        </div>
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">TIER 3</span><span>Semantic Memory — 의미 기억 (Neo4j 그래프 DB)</span></div>
+          <p>호스트·IP·사용자·공격기법을 노드로, 침해 경로를 엣지로 연결한 공격 그래프. "이 호스트가 뚫리면 어디까지 번지는가"를 다중 홉 탐색으로 답합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="dashboard" class="section">
+      <div class="section-head">
+        <span class="section-tag">SOC Console</span>
+        <h2>관제사를 위한 <span class="text-gr">21종 관제 화면</span></h2>
+        <p class="section-lead">
+          야간 관제 환경에 최적화된 다크 테마, WebSocket 5초 실시간 갱신, 한국어·영어 즉시 전환.
+          마우스 클릭만으로 SOC 전체를 운영할 수 있도록 설계되었습니다.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-cy">◉</span></div>
+          <h3>SOC 대시보드</h3>
+          <p>24시간 이벤트·알림·인시던트·MTTR·자동화율 등 6개 KPI 카드와 실시간 알림 타임라인, 에이전트 상태 그리드를 한 화면에 표시합니다. 고위험 알림은 1초 안에 화면에 나타납니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-rd">🚨</span></div>
+          <h3>알림 · 인시던트 관리</h3>
+          <p>심각도 5단계 필터, 에스컬레이션 분포, 확인 처리 추적. 인시던트 상세에서는 타임라인·XAI 설명·MITRE 매트릭스·담당 에이전트를 함께 봅니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-am">🔎</span></div>
+          <h3>로그 검색 · 이벤트 브라우저</h3>
+          <p>OpenSearch 전문 검색으로 수개월치 로그를 시간·필드별로 파고들 수 있습니다. 같은 출발지의 연관 이벤트가 자동으로 묶여서 보입니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-gr">🤖</span></div>
+          <h3>에이전트 하니스 모니터</h3>
+          <p>10개 에이전트의 상태(Active/Idle/Busy/Error), 완료·실패 작업 수, 가동 시간을 실시간으로 표시하고, 새 태스크를 직접 디스패치할 수 있습니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-cy">🧭</span></div>
+          <h3>위협 헌팅 · 메모리 탐색</h3>
+          <p>가설 입력 → 추천 쿼리 → 결과 타임라인의 헌팅 콘솔과, 공격 그래프·유사 사건 검색이 가능한 메모리 탐색 화면을 제공합니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-am">🗂</span></div>
+          <h3>운영 · 자산 · 보고</h3>
+          <p>승인 대기 목록, 교대 인수인계, 자산 관리(CMDB), SLA 추적, 보고서 생성까지 — 관제센터의 일상 업무 전체가 화면으로 구현되어 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPLIANCE ===== -->
+    <section id="compliance" class="section">
+      <div class="section-head">
+        <span class="section-tag">Compliance · SLA</span>
+        <h2>규정 준수와 고객 약정을 <span class="text-gr">자동으로</span></h2>
+        <p class="section-lead">
+          보안관제는 탐지만으로 끝나지 않습니다. 규정 준수 증빙과 고객 SLA 관리라는
+          "서류 업무"가 관제사의 시간을 잡아먹습니다. ARGUS는 이것도 에이전트에게 맡깁니다.
+        </p>
+      </div>
+
+      <div class="chips-cloud">
+        <span class="std-chip neu-raised"><b>ISMS-P</b> · 정보보호 및 개인정보보호</span>
+        <span class="std-chip neu-raised"><b>ISO 27001</b> · 정보보안 관리체계</span>
+        <span class="std-chip neu-raised"><b>PCI-DSS</b> · 결제카드 보안</span>
+        <span class="std-chip neu-raised"><b>GDPR</b> · EU 개인정보보호</span>
+        <span class="std-chip neu-raised"><b>NIST-CSF</b> · 사이버보안 프레임워크</span>
+        <span class="std-chip neu-raised"><b>KISA-ISMS</b> · 한국 인증 기준</span>
+      </div>
+
+      <div class="grid-2" style="margin-top:30px;">
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-gr">⚖</span></div>
+          <h3>6개 프레임워크 자동 감사</h3>
+          <p>ComplianceGuard 에이전트가 통제 항목별로 자동 감사를 수행하고, 발견사항과 권고를 기록합니다. 프레임워크별 준수율이 대시보드에 점수로 표시되어 심사 준비 상태를 항상 알 수 있습니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-cy">⏱</span></div>
+          <h3>SLA 6단계 자동 추적</h3>
+          <p>발생 → 인지 → 1차분석 → 고객통보 → 심층분석 → 조치권고. 각 단계의 소요 시간이 자동 기록되고, 고객·심각도별 약정 시간을 초과하면 즉시 에스컬레이션됩니다. 고객별 달성률이 자동 집계됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INTEGRATIONS ===== -->
+    <section id="integrations" class="section">
+      <div class="section-head">
+        <span class="section-tag">Ecosystem</span>
+        <h2>기존 보안 인프라와 <span class="text-gr">그대로 연결</span></h2>
+        <p class="section-lead">
+          ARGUS는 기존 장비를 교체하라고 요구하지 않습니다. 지금 쓰고 있는 SIEM·IDS·방화벽·EDR 위에
+          "지능 계층"으로 얹히는 구조입니다.
+        </p>
+      </div>
+
+      <div class="chips-cloud">
+        <span class="std-chip neu-raised"><b>Wazuh</b> · SIEM 실시간 연동</span>
+        <span class="std-chip neu-raised"><b>Suricata / Zeek</b> · 네트워크 IDS</span>
+        <span class="std-chip neu-raised"><b>OpenSearch</b> · 로그 저장·검색</span>
+        <span class="std-chip neu-raised"><b>VirusTotal</b> · 파일/URL 평판</span>
+        <span class="std-chip neu-raised"><b>AbuseIPDB</b> · IP 평판</span>
+        <span class="std-chip neu-raised"><b>OTX / MISP</b> · 위협정보 공유</span>
+        <span class="std-chip neu-raised"><b>Palo Alto</b> · 방화벽 차단 API</span>
+        <span class="std-chip neu-raised"><b>CrowdStrike</b> · EDR 호스트 격리</span>
+        <span class="std-chip neu-raised"><b>Telegram</b> · 실시간 긴급 알림</span>
+        <span class="std-chip neu-raised"><b>Jira</b> · 티켓 자동 생성</span>
+        <span class="std-chip neu-raised"><b>SMTP / Exchange</b> · 고객 보고 메일</span>
+        <span class="std-chip neu-raised"><b>KISA</b> · 침해사고 보고 양식</span>
+      </div>
+
+      <div class="quote-banner neu-pressed">
+        표준 Syslog(RFC 3164/5424)와 CEF·LEEF 형식을 모두 해석하므로,<br/>
+        <b>현재 운영 중인 거의 모든 보안장비</b>의 로그를 설정 변경만으로 받아들일 수 있습니다.
+      </div>
+    </section>
+
+    <!-- ===== ARCHITECTURE ===== -->
+    <section id="architecture" class="section">
+      <div class="section-head">
+        <span class="section-tag">Architecture</span>
+        <h2>데이터에서 사람까지, <span class="text-am">7계층 아키텍처</span></h2>
+        <p class="section-lead">
+          아래에서 위로: 데이터가 수집·정규화되어 AI 분석을 거치고, 자동화 엔진과 에이전트를 지나
+          최종적으로 사람의 감독 인터페이스에 도달합니다. 각 계층은 독립적으로 교체·확장 가능합니다.
+        </p>
+      </div>
+
+      <div class="arch">
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">L7</span><span>인간 감독 인터페이스 (Human Oversight)</span></div>
+          <p>React SPA 21개 관제 화면 + WebSocket 실시간 채널. 사람이 전체 시스템을 감독하고 최종 결정을 내리는 곳.</p>
+        </div>
+        <div class="arch-arrow">▲</div>
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">L6</span><span>감독 에이전트 (WDLAB-Master)</span></div>
+          <p>에이전트 지휘 · 태스크 스케줄링 · 충돌 해결.</p>
+        </div>
+        <div class="arch-arrow">▲</div>
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">L5</span><span>전문 에이전트 하니스 (9 Specialists)</span></div>
+          <p>탐지 · 헌팅 · 대응 · 포렌식 · 위협정보 · 행위분석 · 컴플라이언스 · 학습 · 통신.</p>
+        </div>
+        <div class="arch-arrow">▲</div>
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">L4</span><span>SOAR 자동화 엔진</span></div>
+          <p>플레이북 · 액션 실행기 · 케이스 관리.</p>
+        </div>
+        <div class="arch-arrow">▲</div>
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">L3</span><span>AI/ML 분석 코어</span></div>
+          <p>앙상블 탐지 · UEBA · 위험 점수화 · XAI(SHAP) · Hybrid LLM(vLLM 로컬 + Claude 클라우드).</p>
+        </div>
+        <div class="arch-arrow">▲</div>
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">L2</span><span>SIEM 엔진</span></div>
+          <p>Syslog 수신기 · 이벤트 정규화 · 상관분석 · Wazuh 연동 · OpenSearch 인덱싱.</p>
+        </div>
+        <div class="arch-arrow">▲</div>
+        <div class="arch-layer neu-raised">
+          <div class="arch-layer-title"><span class="arch-layer-no">L1</span><span>데이터 패브릭 · 인프라</span></div>
+          <p>PostgreSQL(23개 테이블) · Redis · Neo4j · Qdrant · OpenSearch · NATS JetStream(P0~P3 우선순위 큐).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STACK ===== -->
+    <section id="stack" class="section">
+      <div class="section-head">
+        <span class="section-tag">Tech Stack</span>
+        <h2>검증된 오픈소스로 구성된 <span class="text-am">기술 스택</span></h2>
+        <p class="section-lead">
+          Docker Compose 명령 한 번으로 10개 서비스 전체가 사내 서버에 올라갑니다.
+          모든 구성요소가 업계 표준 오픈소스이므로 특정 벤더에 종속되지 않습니다.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-cy">⚙</span></div>
+          <h3>Backend</h3>
+          <p>Python 3.12 + FastAPI 비동기 API(21개 라우터, 148개 엔드포인트), SQLAlchemy Async, Pydantic v2, JWT + RBAC 인증, scikit-learn + SHAP 분석 엔진.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-rd">🖥</span></div>
+          <h3>Frontend</h3>
+          <p>React 18 + TypeScript + Vite, TailwindCSS 다크 테마, Zustand + React Query 상태관리, Recharts 실시간 차트, WebSocket 실시간 통신.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-gr">🗄</span></div>
+          <h3>Data · Infra (Docker 10 서비스)</h3>
+          <p>PostgreSQL 16(pgvector) · Redis 7.4 · Neo4j 5.16 · Qdrant 1.9 · OpenSearch 2.12 · NATS 2.10 JetStream · Prometheus + Grafana 모니터링.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATUS ===== -->
+    <section id="status" class="section">
+      <div class="section-head">
+        <span class="section-tag">Implementation Status</span>
+        <h2>숫자로 보는 <span class="text-am">구현 현황</span></h2>
+        <p class="section-lead">
+          전체 요구사항 86건 중 <b>62건(72.1%) 완전 구현</b>, 18건(20.9%)은 프레임워크 완성 후
+          외부 시스템 설정만 남은 상태입니다. 모든 수치는 저장소의 코드와 테스트로 검증 가능합니다.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card neu-raised"><div class="stat-number text-cy">86</div><div class="stat-label">전체 요구사항</div></div>
+        <div class="stat-card neu-raised"><div class="stat-number text-gr">72.1%</div><div class="stat-label">완전 구현</div></div>
+        <div class="stat-card neu-raised"><div class="stat-number text-cy">23</div><div class="stat-label">DB 테이블</div></div>
+        <div class="stat-card neu-raised"><div class="stat-number text-gr">16</div><div class="stat-label">E2E 관제 시나리오 단계</div></div>
+        <div class="stat-card neu-raised"><div class="stat-number text-cy">7/7</div><div class="stat-label">Chaos 테스트 통과</div></div>
+        <div class="stat-card neu-raised"><div class="stat-number text-gr">0</div><div class="stat-label">TypeScript 오류</div></div>
+      </div>
+
+      <div class="status-grid" style="margin-top:30px;">
+        <div class="status-pill"><span class="ok">✔</span> 10개 에이전트 하니스 + NATS 메시지 버스</div>
+        <div class="status-pill"><span class="ok">✔</span> Syslog 다중 IP 수집 · 4종 로그 형식 정규화</div>
+        <div class="status-pill"><span class="ok">✔</span> 에스컬레이션 E0~E3 · SLA 6단계 추적</div>
+        <div class="status-pill"><span class="ok">✔</span> MITRE ATT&amp;CK 매핑 · XAI(SHAP) 설명</div>
+        <div class="status-pill"><span class="ok">✔</span> KISA 양식 침해사고 보고서 · 정기 보고서</div>
+        <div class="status-pill"><span class="ok">✔</span> Docker Compose 10개 서비스 Health Green</div>
+        <div class="status-pill"><span class="wip">⚙</span> TI 피드 · 방화벽/EDR 연동 (API 키 설정만 필요)</div>
+        <div class="status-pill"><span class="wip">⚙</span> SMTP 메일 발송 (메일 서버 설정만 필요)</div>
+      </div>
+    </section>
+
+    <!-- ===== LIMITS ===== -->
+    <section id="limits" class="section">
+      <div class="section-head">
+        <span class="section-tag">Honest Limitations</span>
+        <h2>솔직하게 말하는 <span class="text-rd">현재의 한계</span></h2>
+        <p class="section-lead">
+          ARGUS는 "허위 성공을 만들지 않는다"는 정직성 원칙으로 설계되었습니다.
+          외부 장비가 설정되지 않으면 성공한 척하는 대신 <code>not_configured</code>로 정확히 보고합니다.
+          같은 원칙으로, 아직 완성되지 않은 부분을 명시합니다.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card neu-raised">
+          <div class="card-icon neu-pressed"><span class="ico-am">⚠</span></div>
+          <h3>고가용성(HA) · 재해복구(DR)</h3>
+          <p>PostgreSQL 복제, Redis Sentinel, NATS 클러스터, 자동 백업은 미구현 상태입니다. 단일 서버로는 완전 동작하지만, 무중단 프로덕션 운영을 위해서는 인프라팀과의 협업으로 HA/DR 구성이 필요합니다.</p>
+        </div>
+        <div class="card neu-raised">
+          <div class="card-icon neu-pressed"><span class="ico-am">⚠</span></div>
+          <h3>외부 시스템 의존 항목</h3>
+          <p>TI 피드(VirusTotal 등)·방화벽/EDR 차단·SMTP 메일은 프레임워크가 완성되어 있으나 각 시스템의 API 키와 설정이 있어야 활성화됩니다. 로컬 LLM이 꺼져 있으면 심층 분석은 사람에게 라우팅되는 "저하 모드"로 동작합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VISION ===== -->
+    <section id="vision" class="section">
+      <div class="section-head">
+        <span class="section-tag">Vision</span>
+        <h2>관제의 미래 — <span class="text-cy">사람은 판단하고, AI는 실행한다</span></h2>
+        <p class="section-lead">
+          ARGUS의 목표는 보안관제사를 대체하는 것이 아니라, 관제사를 반복 업무에서 해방시켜
+          진짜 중요한 일 — 위협 판단, 전략 수립, 고객 커뮤니케이션 — 에 집중하게 하는 것입니다.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-cy">◔</span></div>
+          <h3>MTTR 4~8시간 → 30분</h3>
+          <p>야간에도 AI가 즉시 봉쇄를 시작합니다. 공격자에게 주어지던 "골든 타임"이 사라집니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-gr">👥</span></div>
+          <h3>3교대 → On-call</h3>
+          <p>저위험 이벤트의 80% 이상을 에이전트가 자율 처리하면, 사람은 상주 감시가 아닌 호출 대응으로 전환할 수 있습니다.</p>
+        </div>
+        <div class="card neu-raised card-hover">
+          <div class="card-icon neu-pressed"><span class="ico-rd">📈</span></div>
+          <h3>운영할수록 강해지는 SOC</h3>
+          <p>모든 사건이 메모리에 축적되고 모델이 재학습됩니다. 시간이 지날수록 우리 환경에 특화된 관제 시스템이 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="quote-banner neu-pressed">
+        "100개의 눈을 가진 아르고스처럼 — <b>모든 것을 보고, 아무것도 놓치지 않으며,</b><br/>
+        결정의 순간에는 언제나 사람과 함께."
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="footer-inner neu-raised">
+      <div>
+        <div class="footer-brand">WDLAB · ARGUS ASOC</div>
+        <div class="footer-meta">Autonomous Security Operations Center — Multi-Agent Harness Engineering Platform</div>
+      </div>
+      <div class="footer-meta">
+        © 2026 WDLAB. v2.1.0 · 10 AI Agents · 24/7 Autonomous · On-Premises
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top neu-raised" id="toTop" aria-label="맨 위로">↑</button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

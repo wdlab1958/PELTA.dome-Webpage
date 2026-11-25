@@ -1,64 +1,94 @@
-# ARGUS Webpage
+# ARGUS 상세 화면 (ISMA3SC003M9)
 
-**WDLAB-ASOC Argus** 공식 소개 웹페이지 — 10개 AI 에이전트가 24시간 협업하는 자율형 보안관제(Autonomous SOC) 플랫폼.
+**Nov. 25, 2026**
 
-🔗 **Live**: https://wdlab1958.github.io/ARGUS-Webpage/
+AI 에이전트가 24시간 위협을 탐지·분석·대응하고, 위험한 조치는 사람에게 먼저 묻는 자율형 보안관제센터을 소개하는 화면입니다.
+에이쓰리시큐리티 「One Cycle Dev. Framework」 화면의 **05 운영 감시** 단계 카드에서 「자세히 보기」로 연결됩니다.
 
-## 소개
+- Live: https://wdlab1958.github.io/ARGUS-Webpage/
+- One Cycle Dev. Framework: https://wdlab1958.github.io/a3sc/ ([저장소](https://github.com/wdlab1958/a3sc))
+- 연동 대상 사이트: https://www.a3sc.co.kr/a3sc/ISMA3SC003M4.do (AI 플랫폼)
 
-ARGUS는 그리스 신화의 100개 눈을 가진 감시자에서 이름을 따온 **자율형 보안관제 센터(ASOC, Autonomous Security Operations Center)** 플랫폼입니다. 이 저장소는 해당 플랫폼을 일반 IT 담당자와 보안관제사가 쉽게 이해할 수 있도록 설계된 소개 웹페이지를 담고 있습니다.
+## 화면 구성
 
-### 주요 내용
+AI·보안 전문가가 아닌 독자도 읽을 수 있게, 비유 한 문장과 용어 풀이·자주 묻는 질문을 두었습니다.
 
-| 섹션 | 내용 |
-|------|------|
-| 왜 ARGUS 인가 | 야간 대응 공백 · 알림 피로 · 인력 부족 · 블랙박스 AI — 전통적 SOC의 4대 문제 |
-| 탐지 → 대응 워크플로우 | 수집 → 탐지 → 분석 → 대응 → 보고 → 학습 6단계 파이프라인 |
-| 에스컬레이션 4단계 | E0(자율) → E1(SOC 통보) → E2(당직 호출) → E3(즉시 비상 대응) |
-| 10개 AI 에이전트 | WDLAB-Master 감독 + 탐지·헌팅·포렌식·TI·UEBA·대응·컴플라이언스·학습·통신 9종 |
-| XAI · MITRE ATT&CK | SHAP 설명 가능 AI · Kill Chain 추정 · 탐지 공백 분석 |
-| 3계층 메모리 | Working(Redis) · Episodic(Qdrant) · Semantic(Neo4j 공격 그래프) |
-| 컴플라이언스 · SLA | ISMS-P · ISO 27001 · PCI-DSS · GDPR · NIST-CSF · KISA-ISMS 자동 감사 |
-| 7계층 아키텍처 | 데이터 패브릭(L1)부터 인간 감독 인터페이스(L7)까지 |
-| 정직한 한계 | HA/DR 미구현 · 외부 시스템 의존 항목 투명 공개 |
+| 구역 | 내용 |
+|---|---|
+| 히어로 | AI 에이전트 10개(Supervisor 1 + 전문 9) · 내장 탐지 규칙 44개 · MITRE 공격 기법 45종 · 에스컬레이션 4단계 |
+| 개요 | 검증이 끝난 뒤에도 계속되는 공격 — 무인 경비 비유, 필요한 상황 4가지 |
+| 동작 방식 | 수집 → 탐지 → 분석 → 대응 → 보고 → 학습 |
+| 사람과 AI | 에스컬레이션 E0~E3: 어디까지 스스로 하고 언제 사람을 부르는가 |
+| 주요 기능 | 에이전트 10개, 탐지 엔진, 자동 대응(SOAR), 판단 근거 설명(XAI), 메신저 경보 |
+| 결과물 | 경보 이력·대응 타임라인·리포트 등 8가지 |
+| 원칙과 한계 | 자체 형식 검증 사례, 한계 5가지 |
+| One Cycle 연결 | 앞뒤 단계와 주고받는 것, 이전·다음 플랫폼 이동 |
+| 용어·FAQ | 용어 12개, 질문 7개 |
+| 도입 문의 | 기존 화면과 같은 연락처 부품 |
 
-### 설계 목표 수치
+## One Cycle 화면과 연결되는 구조
 
-| 지표 | 전통적 SOC | ARGUS 목표 |
-|------|-----------|-----------|
-| MTTR | 4~8시간 (야간) | 30분 이내 |
-| 탐지율 | 75% | 95%+ |
-| 자동화율 | 12% | 80%+ |
-| 인력 구조 | 3교대 상주 | On-call (60~70% 감축) |
+- 디자인은 기존 사이트의 `b.css` 를 그대로 쓰고, 그 위에 공통 확장 `onecycle_product.css` 만 더합니다. 선택자는 모두 `.pd-` 로 시작하며 다섯 플랫폼 화면이 같은 파일을 씁니다.
+- 머리글·바닥글은 기존 화면(003M4)의 것을 그대로 가져옵니다.
+- 화면 안에서 One Cycle 로 돌아가는 길이 세 곳 있습니다: 히어로의 현재 위치 표시, 여섯 단계 띠(`.pd-loop`), 아래쪽 이전·전체·다음 이동(`.pd-nav`).
 
-## 디자인
+| 단계 | 플랫폼 | 운영 주소(제안값) | 검토용 공개 주소 |
+|---|---|---|---|
+| 전체 | One Cycle Dev. Framework | `/a3sc/ISMA3SC003M5.do` | https://wdlab1958.github.io/a3sc/ |
+| 02 품질 진단 | WDLAB-LLMOps | `/a3sc/ISMA3SC003M6.do` | https://wdlab1958.github.io/WDLAB-LLMOps-Webpage/ |
+| 03 보안 분석·수정 | SSC | `/a3sc/ISMA3SC003M7.do` | https://wdlab1958.github.io/SSC-Platform-Webpage/ |
+| 04 형식 검증 | WDLAB-Proof-Skills | `/a3sc/ISMA3SC003M8.do` | https://wdlab1958.github.io/webpage_proof_skills/ |
+| 05 운영 감시 | ARGUS | `/a3sc/ISMA3SC003M9.do` | https://wdlab1958.github.io/ARGUS-Webpage/ |
+| 06 지식 자산화 | MYELIN | `/a3sc/ISMA3SC003M10.do` | https://wdlab1958.github.io/webpage_myelin/ |
 
-- **WDLAB 패밀리 디자인 시스템** — Dark Neumorphism (야간 관제실 최적화 다크 서피스)
-- 액센트: Cyan `#22D3EE` (감시·탐지) + Red `#FF4D6D` (위협·대응) + Green `#2EE6A8` (정상·해결)
-- 폰트: Noto Sans KR · Inter · JetBrains Mono
-- 반응형 사이드바 네비게이션 + 스크롤 스파이, 의존성 없는 순수 HTML/CSS/JS
+본문의 링크는 운영 주소로 적혀 있고, `build_preview.py` 가 `index.html` 을 만들 때만 `ROUTES` 표에 따라 공개 주소로 바꿉니다.
 
-## 구조
+## 파일
 
 ```
 .
-├── index.html      # 단일 페이지 (16개 섹션)
-├── css/style.css   # Dark Neumorphism 디자인 시스템
-└── js/app.js       # 스크롤 스파이 · 모바일 메뉴 · To-top
+├── fragment/ISMA3SC003M9_main.html   # 본문 (운영 화면의 <main> 안에 넣는 부분, 페이지 전용 스크립트 포함)
+├── resources/css/A3/renewal/
+│   ├── onecycle_product.css              # 플랫폼 상세 화면 공통 확장 (.pd-*)  ← 운영 서버에 올릴 파일
+│   └── b.css                             # 기존 사이트 사본 (미리보기용, 올리지 않음)
+├── resources/font, resources/images      # 기존 사이트 사본 (미리보기용, 올리지 않음)
+├── reference/ISMA3SC003M4.html           # 머리글·바닥글을 가져오는 기존 화면 사본
+├── build_preview.py                      # 미리보기·공개용 페이지 생성
+├── ISMA3SC003M9.html                 # 미리보기 (운영과 같은 절대 경로)
+├── legacy/                               # 이전 소개 페이지 (참고용 보존)
+└── index.html                            # GitHub Pages 용 (상대 경로, noindex)
 ```
 
-## 로컬 실행
+## 운영 사이트에 붙이는 방법
 
-```bash
-python3 -m http.server 8502
-# http://localhost:8502
-```
+1. 003M4 화면의 JSP를 복사해 새 화면(`ISMA3SC003M9`)을 만들고, `<main>` 안쪽을 `fragment/ISMA3SC003M9_main.html` 로 바꿉니다.
+2. `<head>` 의 `b.css` 다음 줄에 추가합니다. (다섯 화면 공통, 한 번만 올리면 됩니다)
+   `<link rel="stylesheet" href="/resources/css/A3/renewal/onecycle_product.css">`
+3. `<title>`, description, canonical, og 값을 바꿉니다. (값은 `build_preview.py` 상단)
+4. 상단 메뉴는 「AI 플랫폼」에 `class="on"` 을 둡니다. (003M4·003M5와 같음)
 
-## 관련 저장소
+화면 번호는 제안값입니다. 다른 번호를 쓰면 본문의 `/a3sc/ISMA3SC003M…` 링크와 `build_preview.py` 의 `PAGE`·`ROUTES` 를 함께 바꿉니다.
 
-- [ARGUS](https://github.com/wdlab1958/ARGUS) — 플랫폼 본체 (Autonomous Security Operations Center)
-- [WDLAB-AlphaForge-Webpage](https://github.com/wdlab1958/WDLAB-AlphaForge-Webpage) · [WDLAB-LLMOps-Webpage](https://github.com/wdlab1958/WDLAB-LLMOps-Webpage) — 패밀리 디자인 레퍼런스
+## 미리보기
+
+    python3 build_preview.py            # 본문을 고친 뒤 다시 만들기
+    python3 -m http.server 8765         # http://127.0.0.1:8765/ISMA3SC003M9.html
+
+## 내용 출처와 확인할 점
+
+프로젝트 폴더 `ARGUS/` 의 `Users-Guide-ARGUS-Rev4.docx`, `ARGUS_Guide.md`, `README.md`, `backend/siem/detection_rules.py` 를 기준으로 썼습니다.
+공개 화면이므로 가격·일정·내부 주소·고객 이름은 싣지 않았습니다.
+
+- 탐지 규칙·기법 수는 현재 코드 기준 44개·45종입니다(`DETECTION_RULES`, `implemented_techniques()` 실행으로 확인). 허브 화면과 사용자 가이드 Rev4의 「28개 · 33개」는 이전 시점 수치이므로 허브 갱신 여부를 정해야 합니다.
+- 「ARGUS 경보가 재진단을 호출」은 자동 연동이 아니라 사람이 결정하는 운영 절차라고 주석을 달았습니다.
+- 이전 소개 페이지의 설계 목표 수치(MTTR 30분, 탐지율 95% 등)는 실측이 아니어서 싣지 않았습니다.
+- 내부 주소·토큰·채팅 ID, 응답 시간 목표, 보존 기간은 싣지 않았습니다.
+
+## 이전 페이지
+
+이 저장소에 있던 기존 소개 페이지(Dark Neumorphism 디자인, 2026-06 판)는 지우지 않고 `legacy/` 로 옮겼습니다.
+https://wdlab1958.github.io/ARGUS-Webpage/legacy/ 에서 그대로 열립니다. 필요 없으면 폴더째 지우면 됩니다.
 
 ---
 
-© 2026 WDLAB. All rights reserved.
+© 2026 A3 Security. All rights reserved.
