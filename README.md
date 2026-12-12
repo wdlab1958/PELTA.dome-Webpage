@@ -1,11 +1,11 @@
-# ARGUS 상세 화면 (ISMA3SC003M9)
+# PELTA.dome 상세 화면 (ISMA3SC003M9)
 
 **Nov. 25, 2026**
 
 AI 에이전트가 24시간 위협을 탐지·분석·대응하고, 위험한 조치는 사람에게 먼저 묻는 자율형 보안관제센터을 소개하는 화면입니다.
 에이쓰리시큐리티 「One Cycle Dev. Framework」 화면의 **05 운영 감시** 단계 카드에서 「자세히 보기」로 연결됩니다.
 
-- Live: https://wdlab1958.github.io/ARGUS-Webpage/
+- Live: https://wdlab1958.github.io/PELTA.dome-Webpage/
 - One Cycle Dev. Framework: https://wdlab1958.github.io/a3sc/ ([저장소](https://github.com/wdlab1958/a3sc))
 - 연동 대상 사이트: https://www.a3sc.co.kr/a3sc/ISMA3SC003M4.do (AI 플랫폼)
 
@@ -38,7 +38,7 @@ AI·보안 전문가가 아닌 독자도 읽을 수 있게, 비유 한 문장과
 | 02 품질 진단 | WDLAB-LLMOps | `/a3sc/ISMA3SC003M6.do` | https://wdlab1958.github.io/WDLAB-LLMOps-Webpage/ |
 | 03 보안 분석·수정 | SSC | `/a3sc/ISMA3SC003M7.do` | https://wdlab1958.github.io/SSC-Platform-Webpage/ |
 | 04 형식 검증 | WDLAB-Proof-Skills | `/a3sc/ISMA3SC003M8.do` | https://wdlab1958.github.io/webpage_proof_skills/ |
-| 05 운영 감시 | ARGUS | `/a3sc/ISMA3SC003M9.do` | https://wdlab1958.github.io/ARGUS-Webpage/ |
+| 05 운영 감시 | PELTA.dome | `/a3sc/ISMA3SC003M9.do` | https://wdlab1958.github.io/PELTA.dome-Webpage/ |
 | 06 지식 자산화 | MYELIN | `/a3sc/ISMA3SC003M10.do` | https://wdlab1958.github.io/webpage_myelin/ |
 
 본문의 링크는 운영 주소로 적혀 있고, `build_preview.py` 가 `index.html` 을 만들 때만 `ROUTES` 표에 따라 공개 주소로 바꿉니다.
@@ -80,14 +80,14 @@ AI·보안 전문가가 아닌 독자도 읽을 수 있게, 비유 한 문장과
 공개 화면이므로 가격·일정·내부 주소·고객 이름은 싣지 않았습니다.
 
 - 탐지 규칙·기법 수는 현재 코드 기준 44개·45종입니다(`DETECTION_RULES`, `implemented_techniques()` 실행으로 확인). One Cycle 화면도 같은 수치로 맞췄습니다. 사용자 가이드 Rev4의 「28개 · 33개」는 이전 시점 수치입니다.
-- 「ARGUS 경보가 재진단을 호출」은 자동 연동이 아니라 사람이 결정하는 운영 절차라고 주석을 달았습니다.
+- 「PELTA.dome 경보가 재진단을 호출」은 자동 연동이 아니라 사람이 결정하는 운영 절차라고 주석을 달았습니다.
 - 이전 소개 페이지의 설계 목표 수치(MTTR 30분, 탐지율 95% 등)는 실측이 아니어서 싣지 않았습니다.
 - 내부 주소·토큰·채팅 ID, 응답 시간 목표, 보존 기간은 싣지 않았습니다.
 
 ## 이전 페이지
 
 이 저장소에 있던 기존 소개 페이지(Dark Neumorphism 디자인, 2026-06 판)는 지우지 않고 `legacy/` 로 옮겼습니다.
-https://wdlab1958.github.io/ARGUS-Webpage/legacy/ 에서 그대로 열립니다. 필요 없으면 폴더째 지우면 됩니다.
+https://wdlab1958.github.io/PELTA.dome-Webpage/legacy/ 에서 그대로 열립니다. 필요 없으면 폴더째 지우면 됩니다.
 
 ---
 

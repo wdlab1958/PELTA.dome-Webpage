@@ -14,12 +14,12 @@ SRC_URL = "https://www.a3sc.co.kr/a3sc/ISMA3SC003M4.do"
 CACHE = ROOT / "reference" / "ISMA3SC003M4.html"
 PAGE_ID = "ISMA3SC003M9"
 PAGE = "/a3sc/ISMA3SC003M9.do"
-TITLE = "ARGUS · 자율형 보안관제 | 에이쓰리시큐리티"
-DESC = "AI 에이전트가 24시간 위협을 탐지·분석·대응하는 자율형 보안관제센터 ARGUS를 소개합니다. One Cycle Dev. Framework의 05 운영 감시 단계입니다."
+TITLE = "PELTA.dome · 자율형 보안관제 | 에이쓰리시큐리티"
+DESC = "AI 에이전트가 24시간 위협을 탐지·분석·대응하는 자율형 보안관제센터 PELTA.dome을 소개합니다. One Cycle Dev. Framework의 05 운영 감시 단계입니다."
 HUB = "/a3sc/ISMA3SC003M5.do"  # One Cycle Dev. Framework 화면
 PAGE_CSS = "/resources/css/A3/renewal/onecycle_product.css"
 # 운영 주소 → 검토용 공개 주소(GitHub Pages). index.html 을 만들 때만 쓴다.
-ROUTES = {'/a3sc/ISMA3SC003M6.do': 'https://wdlab1958.github.io/WDLAB-LLMOps-Webpage/', '/a3sc/ISMA3SC003M7.do': 'https://wdlab1958.github.io/SSC-Platform-Webpage/', '/a3sc/ISMA3SC003M8.do': 'https://wdlab1958.github.io/webpage_proof_skills/', '/a3sc/ISMA3SC003M9.do': 'https://wdlab1958.github.io/ARGUS-Webpage/', '/a3sc/ISMA3SC003M10.do': 'https://wdlab1958.github.io/webpage_myelin/', '/a3sc/ISMA3SC003M5.do': 'https://wdlab1958.github.io/a3sc/'}
+ROUTES = {'/a3sc/ISMA3SC003M6.do': 'https://wdlab1958.github.io/WDLAB-LLMOps-Webpage/', '/a3sc/ISMA3SC003M7.do': 'https://wdlab1958.github.io/SSC-Platform-Webpage/', '/a3sc/ISMA3SC003M8.do': 'https://wdlab1958.github.io/webpage_proof_skills/', '/a3sc/ISMA3SC003M9.do': 'https://wdlab1958.github.io/PELTA.dome-Webpage/', '/a3sc/ISMA3SC003M10.do': 'https://wdlab1958.github.io/webpage_myelin/', '/a3sc/ISMA3SC003M5.do': 'https://wdlab1958.github.io/a3sc/'}
 
 
 def source() -> str:
