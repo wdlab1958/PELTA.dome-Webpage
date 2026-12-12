@@ -17,8 +17,8 @@
     <p class="lede">PELTA.dome은 운영 중인 플랫폼의 기록을 AI 에이전트가 밤낮없이 살펴보는 자율형 보안관제센터입니다. 수상한 움직임을 찾아 분석하고, 정해진 범위 안에서는 스스로 대응하며, 위험한 조치는 사람에게 먼저 묻습니다. 그 과정은 메신저로 즉시 알립니다.</p>
     <div class="hero-meta">
       <div><b>10<small>개</small></b><span>AI 에이전트 (Supervisor 1 + 전문 9)</span></div>
-      <div><b>44<small>개</small></b><span>내장 탐지 규칙</span></div>
-      <div><b>45<small>종</small></b><span>규칙이 대응하는 MITRE 공격 기법</span></div>
+      <div><b>78<small>개</small></b><span>내장 탐지 규칙</span></div>
+      <div><b>107<small>종</small></b><span>규칙이 대응하는 공격 기법(MITRE ATT&amp;CK·ATLAS)</span></div>
       <div><b>4<small>단계</small></b><span>자율 처리에서 사람 호출까지</span></div>
     </div>
     <nav class="subnav" id="pd-subnav"><a href="#intro" class="on">개요</a><a href="#how">동작 방식</a><a href="#escalation">사람과 AI</a><a href="#features">주요 기능</a><a href="#output">결과물</a><a href="#cycle">One Cycle 연결</a><a href="#terms">용어·FAQ</a><a href="#contact">도입 문의</a></nav>
@@ -47,7 +47,7 @@
   <div class="sec-h"><div><span class="kicker">How it works</span><h2>기록을 넣으면<br>대응과 보고가 나옵니다</h2></div><p>서버·네트워크 장비·보안 장비가 남기는 로그가 들어가면, 여섯 단계를 거쳐 경보와 조치, 보고서가 나옵니다. 마지막 단계의 학습은 다시 첫 단계의 탐지를 고칩니다.</p></div>
   <ol class="pd-steps">
     <li><b>수집</b><p>장비가 보내는 로그를 실시간으로 받습니다. 표준 syslog와 CEF·LEEF 형식, Windows 보안 이벤트, 네트워크 침입탐지(Suricata) 기록, 웹 접속 기록을 받아 같은 모양으로 정리합니다.</p><span class="who">수집기 · 자동</span></li>
-    <li><b>탐지</b><p>44개 탐지 규칙이 알려진 공격 흔적을 찾고, 통계·머신러닝 모델이 평소와 다른 행동을 찾습니다. 발견한 것에는 MITRE ATT&amp;CK 기법 번호를 붙입니다.</p><span class="who">Threat Detector · UEBA Watcher</span></li>
+    <li><b>탐지</b><p>78개 탐지 규칙이 알려진 공격 흔적을 찾고, 통계·머신러닝 모델이 평소와 다른 행동을 찾습니다. 발견한 것에는 MITRE ATT&amp;CK·ATLAS 기법 번호를 붙입니다.</p><span class="who">Threat Detector · UEBA Watcher</span></li>
     <li><b>분석</b><p>위험 점수를 매기고, 위협 정보와 대조하고, 과거의 비슷한 사건을 찾아 비교합니다. 필요하면 사건의 시간 순서를 재구성합니다. 판단의 근거는 설명으로 남습니다.</p><span class="who">TI Enricher · Forensic Analyst</span></li>
     <li><b>대응</b><p>위험이 낮으면 정해 둔 절차(플레이북)대로 자동 조치합니다. 위험이 높으면 조치안을 만들어 승인을 요청하고, 가장 높은 단계에서는 책임자를 즉시 호출합니다.</p><span class="who h">높은 위험은 사람의 승인</span></li>
     <li><b>보고</b><p>경보는 메신저로 바로 전달됩니다. 사건마다 1차 분석 의견서 초안이 만들어지고, 일간·주간·월간 보고서로 묶입니다.</p><span class="who">Communicator</span></li>
@@ -76,7 +76,7 @@
       <p>감독 에이전트(Supervisor)가 일을 나누어 주고 충돌을 조정하며, 아홉 전문 에이전트가 각자의 영역을 맡습니다. 한 에이전트의 결과는 다음 에이전트의 입력이 되어 탐지에서 학습까지 이어집니다. 민감한 데이터의 분석은 사내에 설치한 로컬 LLM이 맡도록 구성되어 있습니다.</p>
       <ul><li>Threat Detector — 실시간 탐지와 위험 점수</li><li>Threat Hunter — 가설을 세워 숨은 위협 수색</li><li>Incident Responder — 차단·격리 등 대응 수행</li><li>Forensic Analyst — 증거 수집과 타임라인 재구성</li><li>TI Enricher — 위협 정보 수집과 대조</li><li>UEBA Watcher — 사용자·기기의 이상 행동 감시</li><li>Compliance Guard — 규제 준수 상태 감사</li><li>Learning Coach — 재학습과 오탐 조정</li><li>Communicator — 경보·티켓·보고서 전달</li></ul></article>
     <article><h3>탐지 엔진</h3><p>규칙은 로그에 명시적으로 일치하는 흔적이 있을 때만 경보를 냅니다. 근거 없이 탐지를 만들어 내지 않습니다.</p><ul><li>계정 탈취, 웹 공격, 원격 조종(C2), 정보 유출, 피싱 규칙</li><li>AI 에이전트 기반 자동 침투 도구의 흔적 탐지</li><li>프롬프트 인젝션 등 LLM 대상 공격 탐지</li><li>로그가 끊긴 장비, 등록되지 않은 장비 발견</li></ul></article>
-    <article><h3>자동 대응 (SOAR)</h3><p>조건이 맞으면 플레이북이 발동해 조치를 순서대로 실행하고, 모든 단계를 감사 기록으로 남깁니다.</p><ul><li>IP 차단, 호스트 격리, 계정 비활성화 등 8종의 조치</li><li>실제 실행 없이 시험하는 모의 실행(dry-run)</li><li>조치가 반영되었는지 확인하는 검증 단계</li><li>연동이 없으면 「미설정」으로 보고, 가짜 성공 없음</li></ul></article>
+    <article><h3>자동 대응 (SOAR)</h3><p>조건이 맞으면 플레이북이 발동해 조치를 순서대로 실행하고, 모든 단계를 감사 기록으로 남깁니다.</p><ul><li>플레이북 21종, IP 차단·호스트 격리·계정 비활성화 등 8종의 조치</li><li>되돌리기 어려운 13개 단계는 사람이 승인해야 실행</li><li>실제 실행 없이 시험하는 모의 실행(dry-run)</li><li>조치가 반영되었는지 확인하는 검증 단계</li><li>연동이 없으면 「미설정」으로 보고, 가짜 성공 없음</li></ul></article>
     <article><h3>설명 가능한 판단 (XAI)</h3><p>경보마다 「왜 이렇게 판단했는가」를 함께 보여 주어, 담당자가 AI의 판단을 그대로 믿지 않고 확인할 수 있게 합니다.</p><ul><li>판단에 기여한 요소와 가중치</li><li>한국어 요약 설명</li><li>「이 값이 달랐다면」을 보여 주는 반사실 분석</li><li>조치마다 남는 판단 근거 체인</li></ul></article>
     <article><h3>메신저 경보와 명령</h3><p>경보는 메신저(Telegram)로 바로 도착합니다. 담당자는 같은 대화방에서 상태를 묻고 조치를 지시할 수 있습니다.</p><ul><li>위험 단계에 따른 자동 보고와 책임자 호출</li><li>현재 상태, 최근 경보, 차단 목록 조회</li><li>IP 즉시 차단과 해제, 알림 일시 중지</li><li>등록된 대화방의 명령에만 응답</li></ul></article>
   </div>
